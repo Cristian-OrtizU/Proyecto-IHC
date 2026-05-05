@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Fitness - Composición</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="resources/style.css">
+</head>
+<body class="bg-light">
+
+    <div class="container py-5" style="max-width: 950px;">
+        
+        <header class="d-flex align-items-center gap-3 mb-4">
+            <a href="index.html"> <img src="resources/images/logo.png" alt="Logo Rustic Orchard" class="logo-img rounded-circle shadow-sm"></a>
+            
+            <div>
+                <h1 class="h4 mb-0 text-dark fw-bold">Calculadora de Calorías y Composición Corporal</h1>
+            </div>
+        </header>
+
+        <div class="d-flex justify-content-center mb-4">
+            <nav class="nav nav-pills custom-tabs p-1 rounded-5 bg-white shadow-sm">
+                <a href="index.html" class="nav-link rounded-5 px-4 text-muted">Calorías</a>
+                <a href="#" class="nav-link active rounded-5 px-4 text-muted fw-bold" style="background-color: #EBECE2; color: #2E2F13 !important;">Composición</a>
+                <a href="macronutrientes.html" class="nav-link rounded-5 px-4 text-muted">Macronutrientes</a>
+            </nav>
+        </div>
+
+        <main class="card shadow-sm border-0 rounded-4 overflow-hidden bg-white">
+            <div class="card-body p-4 p-md-5">
+                
+                <section class="mb-5">
+                    <form id="fitnessForm" onsubmit="event.preventDefault(); calculateResults();">
+                        <div class="row g-3">
+                            <div class="col-12"><small class="text-muted fw-bold">Edad (años)</small></div>
+                            <div class="col-12 mb-2"><input type="number" class="form-control bg-light border-0 p-3" id="age" required></div>
+                            
+                            <div class="col-12"><small class="text-muted fw-bold">Género</small></div>
+                            <div class="col-12 mb-2">
+                                <select class="form-select bg-light border-0 p-3" id="gender">
+                                    <option value="male">Masculino</option>
+                                    <option value="female">Femenino</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12"><small class="text-muted fw-bold">Peso (kg)</small></div>
+                            <div class="col-12 mb-2"><input type="number" class="form-control bg-light border-0 p-3" id="weight" step="0.1" required></div>
+
+                            <div class="col-12"><small class="text-muted fw-bold">Altura (cm)</small></div>
+                            <div class="col-12 mb-2"><input type="number" class="form-control bg-light border-0 p-3" id="height" required></div>
+
+                            <div class="col-12"><small class="text-muted fw-bold">Nivel de Actividad</small></div>
+                            <div class="col-12 mb-2">
+                                <select class="form-select bg-light border-0 p-3" id="activity">
+                                    <option value="1.2">Sedentario (Poco o nada de ejercicio)</option>
+                                    <option value="1.375">Ligero (1-3 días/semana)</option>
+                                    <option value="1.55" selected>Moderado (3-5 días/semana)</option>
+                                    <option value="1.725">Activo (6-7 días/semana)</option>
+                                </select>
+                                <small class="text-muted">Elige el que más se parezca a tu actividad semanal</small>
+                            </div>
+
+                            <div class="col-12"><small class="text-muted fw-bold">Objetivo</small></div>
+                            <div class="col-12 mb-4">
+                                <select class="form-select bg-light border-0 p-3" id="goal">
+                                    <option value="deficit">Déficit (Perder Peso)</option>
+                                    <option value="maintain">Mantenimiento</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-3 align-items-center">
+                            <button type="submit" class="btn btn-primary px-4 py-2 fw-bold rounded-3">Calcular Resultados</button>
+                            <button type="button" class="btn btn-light border px-4 py-2 fw-bold rounded-3" onclick="resetForm()">Restablecer</button>
+                            <span class="ms-auto text-muted small">Valores estimados</span>
+                        </div>
+                    </form>
+                </section>
+
+                <section id="results-area" class="results-panel pt-4 border-top" style="display: none;">
+                    <h6 class="text-muted mb-4">Composición Corporal Detallada</h6>
+
+                    <div class="row g-3 mb-5">
+                        <div class="col-md-6">
+                            <div class="p-4 border rounded-3 h-100">
+                                <small class="text-secondary d-block mb-2">Porcentaje de Grasa</small>
+                                <span class="h2 fw-bold text-dark" id="fat-val">-- %</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-4 border rounded-3 h-100">
+                                <small class="text-secondary d-block mb-2">Porcentaje de Agua</small>
+                                <span class="h2 fw-bold text-dark" id="water-val">-- %</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-4 border rounded-3 h-100">
+                                <small class="text-secondary d-block mb-2">Masa Muscular</small>
+                                <span class="h2 fw-bold text-dark" id="muscle-val">-- kg</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-4 border rounded-3 h-100">
+                                <small class="text-secondary d-block mb-2">Masa Ósea Estimada</small>
+                                <span class="h2 fw-bold text-dark" id="bone-val">-- kg</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <small class="text-muted d-block mb-2">Composición por peso</small>
+                        <div class="progress rounded-pill" style="height: 12px; background-color: #F3F4F6;">
+                            <div class="progress-bar" id="bar-fat" role="progressbar" 
+                                 style="width: 0%; background: linear-gradient(90deg, #d946ef, #a855f7);"></div>
+                            <div class="progress-bar" id="bar-lean" role="progressbar" 
+                                 style="width: 0%; background-color: #e5e7eb;"></div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-2 small fw-bold">
+                            <span><span id="txt-fat-kg" class="text-dark">-- kg</span> <span class="text-muted fw-normal">Grasa</span></span>
+                            <span><span id="txt-lean-kg" class="text-dark">-- kg</span> <span class="text-muted fw-normal">Masa magra</span></span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-light rounded-3 border border-light-subtle">
+                        <h6 class="fw-bold text-dark mb-3">Recomendaciones de Composición</h6>
+                        <ul class="mb-0 ps-3 text-secondary small" style="line-height: 1.8;">
+                            <li>Tu porcentaje de grasa corporal es del <span id="rec-fat">--%</span>. Para mejorarlo, enfócate en el entrenamiento de fuerza.</li>
+                            <li>Tu masa muscular estimada es de <span id="rec-muscle">-- kg</span>. Mantén una ingesta adecuada de proteínas para preservarla.</li>
+                            <li>Tu porcentaje de agua corporal es del <span id="rec-water">--%</span>. La hidratación es clave para la salud celular.</li>
+                        </ul>
+                    </div>
+
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="resources/script.js"></script>
+    <script>
+        // Al cargar, intentar recuperar datos si existen en localStorage (opcional para UX)
+        window.onload = function() {
+            loadFromStorage();
+        };
+    </script>
+</body>
+</html>

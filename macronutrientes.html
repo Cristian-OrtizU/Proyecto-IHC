@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Fitness - Macronutrientes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="resources/style.css">
+</head>
+<body class="bg-light">
+
+    <div class="container py-5" style="max-width: 950px;">
+        
+        <header class="d-flex align-items-center gap-3 mb-4">
+            <a href="index.html"> <img src="resources/images/logo.png" alt="Logo Rustic Orchard" class="logo-img rounded-circle shadow-sm"></a>
+            
+            <div>
+                <h1 class="h4 mb-0 text-dark fw-bold">Calculadora de Calorías y Composición Corporal</h1>
+            </div>
+        </header>
+
+        <div class="d-flex justify-content-center mb-4">
+            <nav class="nav nav-pills custom-tabs p-1 rounded-5 bg-white shadow-sm">
+                <a href="index.html" class="nav-link rounded-5 px-4 text-muted">Calorías</a>
+                <a href="composicion.html" class="nav-link rounded-5 px-4 text-muted">Composición</a>
+                <a href="#" class="nav-link active rounded-5 px-4 text-muted fw-bold" style="background-color: #EBECE2; color: #2E2F13 !important;">Macronutrientes</a>
+            </nav>
+        </div>
+
+        <main class="card shadow-sm border-0 rounded-4 overflow-hidden bg-white">
+            <div class="card-body p-4 p-md-5">
+                
+                <section class="mb-5">
+                    <form id="fitnessForm" onsubmit="event.preventDefault(); calculateResults();">
+                        <div class="row g-3">
+                            <div class="col-12"><small class="text-muted fw-bold">Edad (años)</small></div>
+                            <div class="col-12 mb-2"><input type="number" class="form-control bg-light border-0 p-3" id="age" required></div>
+                            
+                            <div class="col-12"><small class="text-muted fw-bold">Género</small></div>
+                            <div class="col-12 mb-2">
+                                <select class="form-select bg-light border-0 p-3" id="gender">
+                                    <option value="male">Masculino</option>
+                                    <option value="female">Femenino</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12"><small class="text-muted fw-bold">Peso (kg)</small></div>
+                            <div class="col-12 mb-2"><input type="number" class="form-control bg-light border-0 p-3" id="weight" step="0.1" required></div>
+
+                            <div class="col-12"><small class="text-muted fw-bold">Altura (cm)</small></div>
+                            <div class="col-12 mb-2"><input type="number" class="form-control bg-light border-0 p-3" id="height" required></div>
+
+                            <div class="col-12"><small class="text-muted fw-bold">Nivel de Actividad</small></div>
+                            <div class="col-12 mb-2">
+                                <select class="form-select bg-light border-0 p-3" id="activity">
+                                    <option value="1.2">Sedentario (Poco o nada de ejercicio)</option>
+                                    <option value="1.375">Ligero (1-3 días/semana)</option>
+                                    <option value="1.55" selected>Moderado (3-5 días/semana)</option>
+                                    <option value="1.725">Activo (6-7 días/semana)</option>
+                                </select>
+                                <small class="text-muted">Elige el que más se parezca a tu actividad semanal</small>
+                            </div>
+
+                            <div class="col-12"><small class="text-muted fw-bold">Objetivo</small></div>
+                            <div class="col-12 mb-4">
+                                <select class="form-select bg-light border-0 p-3" id="goal">
+                                    <option value="deficit">Déficit (Perder Peso)</option>
+                                    <option value="maintain">Mantenimiento</option>
+                                    <option value="surplus">Superávit (Ganar Masa)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-3 align-items-center">
+                            <button type="submit" class="btn btn-primary px-4 py-2 fw-bold rounded-3">Calcular Resultados</button>
+                            <button type="button" class="btn btn-light border px-4 py-2 fw-bold rounded-3" onclick="resetForm()">Restablecer</button>
+                            <span class="ms-auto text-muted small">Valores estimados</span>
+                        </div>
+                    </form>
+                </section>
+
+                <section id="results-area" class="results-panel pt-4 border-top" style="display: none;">
+                    
+                    <div class="mb-4">
+                        <small class="text-muted d-block">Macronutrientes — Detalle</small>
+                        <h6 class="text-muted fw-normal">Calorías objetivo: <strong class="text-dark" id="macro-target-cals">-- kcal</strong></h6>
+                    </div>
+
+                    <div class="d-flex flex-column gap-4 mb-5">
+                        
+                        <div>
+                            <div class="d-flex justify-content-between align-items-end mb-2">
+                                <div>
+                                    <span class="fw-bold text-dark">Proteínas</span> 
+                                    <span class="text-muted small ms-1" id="lbl-p-pct">-- % cal</span>
+                                </div>
+                                <span class="fw-bold h5 mb-0 text-dark" id="lbl-p-g">-- g</span>
+                            </div>
+                            <div class="progress" style="height: 10px; background-color: #F3F4F6;">
+                                <div class="progress-bar" id="bar-p" role="progressbar" style="width: 0%; background-color: #A8C1C3;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="d-flex justify-content-between align-items-end mb-2">
+                                <div>
+                                    <span class="fw-bold text-dark">Carbohidratos</span> 
+                                    <span class="text-muted small ms-1" id="lbl-c-pct">-- % cal</span>
+                                </div>
+                                <span class="fw-bold h5 mb-0 text-dark" id="lbl-c-g">-- g</span>
+                            </div>
+                            <div class="progress" style="height: 10px; background-color: #F3F4F6;">
+                                <div class="progress-bar" id="bar-c" role="progressbar" style="width: 0%; background-color: #2E2F13;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="d-flex justify-content-between align-items-end mb-2">
+                                <div>
+                                    <span class="fw-bold text-dark">Grasas</span> 
+                                    <span class="text-muted small ms-1" id="lbl-f-pct">-- % cal</span>
+                                </div>
+                                <span class="fw-bold h5 mb-0 text-dark" id="lbl-f-g">-- g</span>
+                            </div>
+                            <div class="progress" style="height: 10px; background-color: #F3F4F6;">
+                                <div class="progress-bar" id="bar-f" role="progressbar" style="width: 0%; background-color: #7C8426;"></div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="p-4 bg-light rounded-3 border border-light-subtle">
+                        <h6 class="fw-bold text-dark mb-3">Recomendaciones de Macronutrientes</h6>
+                        <ul class="mb-0 ps-3 text-secondary small" style="line-height: 1.8;">
+                            <li>Proteínas: <span id="rec-p-val">-- g</span> (<span id="rec-p-pct">--%</span>). Esenciales para la reparación y crecimiento muscular.</li>
+                            <li>Carbohidratos: <span id="rec-c-val">-- g</span> (<span id="rec-c-pct">--%</span>). Tu principal fuente de energía para el ejercicio.</li>
+                            <li>Grasas: <span id="rec-f-val">-- g</span> (<span id="rec-f-pct">--%</span>). Necesarias para la función hormonal y la absorción de vitaminas.</li>
+                        </ul>
+                    </div>
+
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="resources/script.js"></script>
+    <script>
+        window.onload = function() { loadFromStorage(); };
+    </script>
+</body>
+</html>

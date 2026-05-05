@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Fitness - Rustic Orchard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="resources/style.css">
+</head>
+<body class="bg-light">
+
+    <div class="container py-5" style="max-width: 950px;">
+        
+        <header class="d-flex align-items-center gap-3 mb-4">
+           
+            <a href="index.html"> <img src="resources/images/logo.png" alt="Logo Rustic Orchard" class="logo-img rounded-circle shadow-sm"></a>
+            <div>
+                <h1 class="h4 mb-0 text-dark fw-bold">Calculadora de Calorías y Composición Corporal</h1>
+            </div>
+        </header>
+
+        <div class="d-flex justify-content-center mb-4">
+            <nav class="nav nav-pills custom-tabs p-1 rounded-5 bg-white shadow-sm">
+                <a href="#" class="nav-link active rounded-5 px-4 text-muted fw-bold" style="background-color: #EBECE2; color: #2E2F13 !important;">Calorías</a>
+                <a href="composicion.html" class="nav-link rounded-5 px-4 text-muted">Composición</a>
+                <a href="macronutrientes.html" class="nav-link rounded-5 px-4 text-muted">Macronutrientes</a>
+            </nav>
+        </div>
+
+        <main class="card shadow-sm border-0 rounded-4 overflow-hidden bg-white">
+            <div class="card-body p-4 p-md-5">
+                
+                <section class="mb-5">
+                    <form id="fitnessForm" onsubmit="event.preventDefault(); calculateResults();">
+                        <div class="row g-3">
+                            <div class="col-12"><small class="text-muted fw-bold">Edad (años)</small></div>
+                            <div class="col-12 mb-2"><input type="number" class="form-control bg-light border-0 p-3" id="age" required></div>
+                            
+                            <div class="col-12"><small class="text-muted fw-bold">Género</small></div>
+                            <div class="col-12 mb-2">
+                                <select class="form-select bg-light border-0 p-3" id="gender">
+                                    <option value="male">Masculino</option>
+                                    <option value="female">Femenino</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12"><small class="text-muted fw-bold">Peso (kg)</small></div>
+                            <div class="col-12 mb-2"><input type="number" class="form-control bg-light border-0 p-3" id="weight" step="0.1" required></div>
+
+                            <div class="col-12"><small class="text-muted fw-bold">Altura (cm)</small></div>
+                            <div class="col-12 mb-2"><input type="number" class="form-control bg-light border-0 p-3" id="height" required></div>
+
+                            <div class="col-12"><small class="text-muted fw-bold">Nivel de Actividad</small></div>
+                            <div class="col-12 mb-2">
+                                <select class="form-select bg-light border-0 p-3" id="activity">
+                                    <option value="1.2">Sedentario (Poco o nada de ejercicio)</option>
+                                    <option value="1.375">Ligero (1-3 días/semana)</option>
+                                    <option value="1.55" selected>Moderado (3-5 días/semana)</option>
+                                    <option value="1.725">Activo (6-7 días/semana)</option>
+                                    <option value="1.9">Muy Activo</option>
+                                </select>
+                                <small class="text-muted" style="font-size: 0.75rem;">Elige el que más se parezca a tu actividad semanal</small>
+                            </div>
+
+                            <div class="col-12"><small class="text-muted fw-bold">Objetivo</small></div>
+                            <div class="col-12 mb-3">
+                                <select class="form-select bg-light border-0 p-3" id="goal">
+                                    <option value="deficit">Déficit (Perder Peso)</option>
+                                    <option value="maintain">Mantenimiento</option>
+                                    <option value="surplus">Superávit (Ganar Masa)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-3 mt-2 align-items-center">
+                            <button type="submit" class="btn btn-primary px-4 py-2 fw-bold rounded-3">Calcular Resultados</button>
+                            <button type="button" class="btn btn-light text-dark fw-bold border px-4 py-2 rounded-3" onclick="resetForm()">Restablecer</button>
+                            <span class="ms-auto text-muted small">Valores estimados</span>
+                        </div>
+                    </form>
+                </section>
+
+                <hr class="my-5 border-secondary opacity-10">
+
+                <section id="tab-calorias" class="results-panel" style="display: none;">
+                    
+                    <div class="row text-center mb-4">
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <small class="text-muted d-block text-start mb-1">Metabolismo Basal (BMR)</small>
+                            <div class="h2 fw-bolder text-dark text-start" id="bmr-val">-- kcal</div>
+                            <div class="p-3 border rounded-3 bg-white text-start mt-2 h-100">
+                                <small class="d-block fw-bold text-secondary">BMR (kcal/día)</small>
+                                <div class="h4 fw-bold text-dark mb-1" id="bmr-card-val">-- kcal</div>
+                                <small class="text-muted" style="font-size: 0.8rem">Energía mínima en reposo</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <small class="text-muted d-block text-start mb-1">Gasto Total (TDEE)</small>
+                            <div class="h2 fw-bolder text-dark text-start" id="tdee-val">-- kcal</div>
+                            <div class="p-3 border rounded-3 bg-white text-start mt-2 h-100">
+                                <small class="d-block fw-bold text-secondary">TDEE (kcal/día)</small>
+                                <div class="h4 fw-bold text-dark mb-1" id="tdee-card-val">-- kcal</div>
+                                <small class="text-muted" style="font-size: 0.8rem">BMR × actividad</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <small class="text-muted d-block text-start mb-1">Objetivo actual</small>
+                            <div class="h2 fw-bolder text-dark text-start" id="target-val">-- kcal</div>
+                            <div class="p-3 border rounded-3 bg-white text-start mt-2 h-100">
+                                <small class="d-block fw-bold text-secondary">Calorías objetivo</small>
+                                <div class="h4 fw-bold text-dark mb-1" id="target-card-val">-- kcal</div>
+                                <small class="text-muted" style="font-size: 0.8rem">Según objetivo seleccionado</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-2"><small class="text-muted">Objetivos Calóricos</small></div>
+                    <div class="row g-3 text-center mb-5">
+                        <div class="col-md-4">
+                            <div class="p-3 border rounded-3 bg-white">
+                                <small class="text-muted d-block mb-1">Déficit (Perder)</small>
+                                <div class="h4 fw-bold mb-1" style="color: #C28F13" id="cal-deficit">-- kcal</div>
+                                <small class="text-muted" style="font-size: 0.75rem">≈ -500 kcal</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 border rounded-3 bg-white">
+                                <small class="text-muted d-block mb-1">Mantenimiento</small>
+                                <div class="h4 fw-bold text-dark mb-1" id="cal-maintain">-- kcal</div>
+                                <small class="text-muted" style="font-size: 0.75rem">TDEE estimado</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 border rounded-3 bg-white">
+                                <small class="text-muted d-block mb-1">Superávit (Ganar)</small>
+                                <div class="h4 fw-bold mb-1" style="color: #C28F13" id="cal-surplus">-- kcal</div>
+                                <small class="text-muted" style="font-size: 0.75rem">≈ +300 kcal</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-7">
+                            <div class="mb-3"><small class="text-muted">Distribución de Macronutrientes</small></div>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <div class="p-3 rounded-3 text-center h-100" style="background-color: #FEFAE0; border: 1px solid #F5F5DC;">
+                                        <small class="text-secondary d-block mb-2">Proteínas</small>
+                                        <div class="h4 fw-bold text-dark mb-1" id="macro-p-card">-- g</div>
+                                        <small class="text-muted" style="font-size: 0.75rem">29 % kcal</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="p-3 rounded-3 text-center h-100" style="background-color: #FAFAFA; border: 1px solid #EEE;">
+                                        <small class="text-secondary d-block mb-2">Carbohidratos</small>
+                                        <div class="h4 fw-bold text-dark mb-1" id="macro-c-card">-- g</div>
+                                        <small class="text-muted" style="font-size: 0.75rem">46 % kcal</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="p-3 rounded-3 text-center h-100" style="background-color: #FAFAFA; border: 1px solid #EEE;">
+                                        <small class="text-secondary d-block mb-2">Grasas</small>
+                                        <div class="h4 fw-bold text-dark mb-1" id="macro-f-card">-- g</div>
+                                        <small class="text-muted" style="font-size: 0.75rem">25 % kcal</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-5 ps-md-4">
+                            <div class="d-flex justify-content-between align-items-end mb-3">
+                                <div>
+                                    <small class="text-muted d-block">Resumen corporal</small>
+                                    <small class="fw-bold text-secondary">Masa muscular (est.)</small>
+                                    <div class="h3 fw-bold text-dark" id="muscle-summary">-- kg</div>
+                                </div>
+                                <div class="text-end">
+                                    <small class="fw-bold text-secondary d-block">% Grasa (est.)</small>
+                                    <div class="h3 fw-bold text-dark" id="fat-summary">-- %</div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-2"><small class="text-muted" style="font-size: 0.75rem;">Distribución detallada</small></div>
+                            <div class="row g-2">
+                                <div class="col-4">
+                                    <div class="p-2 border rounded-2 text-center">
+                                        <small class="d-block text-muted" style="font-size: 0.7rem;">Proteínas</small>
+                                        <strong id="mini-p">-- g</strong>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="p-2 border rounded-2 text-center">
+                                        <small class="d-block text-muted" style="font-size: 0.7rem;">Carbohidratos</small>
+                                        <strong id="mini-c">-- g</strong>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="p-2 border rounded-2 text-center">
+                                        <small class="d-block text-muted" style="font-size: 0.7rem;">Grasas</small>
+                                        <strong id="mini-f">-- g</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-1 d-flex justify-content-between">
+                        <small class="text-muted">Composición corporal estimada</small>
+                        <small class="text-muted ms-auto" style="font-size: 0.7rem;">valores orientativos</small>
+                    </div>
+                    <div class="progress mb-2 rounded-pill overflow-hidden" style="height: 12px;">
+                        <div class="progress-bar" id="bar-fat-main" role="progressbar" style="width: 0%; background-color: #C28F13;"></div>
+                        <div class="progress-bar" id="bar-muscle-main" role="progressbar" style="width: 0%; background-color: #EBECE2;"></div>
+                        <div class="progress-bar" id="bar-water-main" role="progressbar" style="width: 0%; background-color: #4F4C2A;"></div>
+                    </div>
+                    <div class="d-flex justify-content-between small fw-bold text-secondary" style="font-size: 0.75rem;">
+                        <span id="label-fat-pct">-- % Grasa</span>
+                        <span id="label-lean-kg">-- kg Masa magra</span>
+                        <span id="label-water-pct">-- % Agua</span>
+                    </div>
+
+                    <div class="mt-4 p-3 rounded-3 bg-light border border-light-subtle">
+                        <h6 class="fw-bold text-dark mb-2">Recomendaciones</h6>
+                        <ul class="mb-0 ps-3 text-secondary small" id="rec-list-main">
+                            <li>Tu objetivo calórico actual: -- kcal.</li>
+                            <li>Proteínas: -- g (≈29% kcal). Ajusta según progreso.</li>
+                            <li>Grasas: -- g (25% kcal). Carbohidratos: -- g (46% kcal).</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section id="tab-composicion" class="results-panel" style="display: none;">
+                    <div class="alert alert-light text-center">Ver sección "Calorías" para el desglose completo solicitado.</div>
+                </section>
+                <section id="tab-macros" class="results-panel" style="display: none;">
+                    <div class="alert alert-light text-center">Ver sección "Calorías" para el desglose completo solicitado.</div>
+                </section>
+
+            </div>
+        </main>
+        
+        <footer class="text-center mt-5 text-muted small">
+            <p>&copy; 2025 Proyecto Fitness</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="resources/script.js"></script>
+</body>
+</html>

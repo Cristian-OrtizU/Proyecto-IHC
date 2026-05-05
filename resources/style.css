@@ -1,0 +1,133 @@
+:root {
+    /* Paleta Rustic Orchard */
+    --color-fir: #C28F13;       /* Amarillo/Dorado */
+    --color-fruitcake: #2E2F13; /* Marrón Oscuro */
+    --color-sacred: #4F4C2A;    /* Verde Oliva Oscuro */
+    --color-bg: #F3F4F6;        /* Fondo gris claro */
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+    background-color: var(--color-bg) !important;
+}
+
+/* --- Logo --- */
+.logo-box {
+    background-color: var(--color-fir);
+    color: white;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+/* --- Estilos del Nuevo Logo --- */
+.logo-img {
+    width: 60px;  /* Tamaño un poco más grande para que luzca */
+    height: 60px;
+    object-fit: cover; /* Asegura que no se deforme */
+    border: 2px solid var(--color-fir); /* Borde delgado color dorado/aceite */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: #fff; /* Fondo blanco por si la imagen tiene transparencia */
+}
+
+.logo-img:hover {
+    transform: rotate(10deg) scale(1.1); /* Efecto de rotación y zoom al pasar el mouse */
+    box-shadow: 0 4px 15px rgba(194, 143, 19, 0.3) !important;
+}
+.logo-box:hover {
+    transform: rotate(10deg) scale(1.05);
+}
+
+/* --- Navegación --- */
+.custom-tabs .nav-link {
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.custom-tabs .nav-link.active {
+    background-color: #EBECE2 !important; /* Beige suave */
+    color: var(--color-fruitcake) !important;
+    font-weight: 700;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transform: scale(1.02);
+}
+.custom-tabs .nav-link:hover:not(.active) {
+    background-color: #fff;
+    color: var(--color-fir);
+    transform: translateY(-1px);
+}
+
+/* --- Botones --- */
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-fir) 0%, #A67C10 100%) !important;
+    border: none !important;
+    color: white !important;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(194, 143, 19, 0.2);
+}
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(194, 143, 19, 0.3);
+}
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* --- Inputs --- */
+.form-control, .form-select {
+    transition: all 0.3s ease;
+    border: 1px solid #eee !important;
+}
+.form-control:focus, .form-select:focus {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05) !important;
+    border-color: var(--color-fir) !important;
+    background-color: #fff !important;
+    transform: scale(1.01);
+}
+
+/* --- Tarjetas y Contenedores (Efectos de Elevación) --- */
+/* Se aplica a cualquier elemento con borde o fondo blanco relevante */
+.card, .p-3.border, .p-4.border, .p-2.border {
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+    background-color: #fff;
+}
+
+.card:hover, .p-3.border:hover, .p-4.border:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08) !important;
+    border-color: transparent !important;
+}
+
+/* --- Barras de Progreso --- */
+.progress {
+    background-color: #f0f0f0;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+}
+.progress-bar {
+    transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1) !important; /* Movimiento fluido */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* --- Animaciones de Entrada --- */
+.results-panel {
+    animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideUpFade {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* Animación escalonada para elementos internos (opcional si usas JS para clases, pero ayuda visualmente) */
+.results-panel > div {
+    animation: fadeIn 0.8s ease forwards;
+}   
